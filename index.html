@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Gift For You 🎀</title>
+  <title>for u my lovely angel🤍</title>
+
+  <meta property="og:title" content="for u my lovely angel🤍" />
+  <meta property="og:description" content="A gift for your favorite kitty 🐱💗" />
+  <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +38,8 @@
 
     .app {
       width: 100%;
-      max-width: 420px;
-      min-height: 640px;
+      max-width: 430px;
+      min-height: 660px;
       background: var(--card-bg);
       border-radius: 28px;
       box-shadow: 0 20px 50px rgba(210, 95, 136, 0.18);
@@ -128,23 +132,26 @@
       margin-top: 18px;
     }
 
-    .grid-2 {
+    .grid-gifts {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
     .gift-card {
       background: #fff;
       border: 2px solid #f7d4e0;
       border-radius: 22px;
-      padding: 28px 12px;
+      padding: 24px 12px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.2s ease;
     }
+    .gift-card.wide {
+      grid-column: 1 / -1;
+    }
     .gift-card:hover { transform: translateY(-4px); }
-    .gift-card .emoji { font-size: 2.6rem; display: block; margin-bottom: 10px; }
+    .gift-card .emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
     .gift-card .label { font-weight: 700; color: var(--rose-dark); }
 
     .flower-notes {
@@ -163,10 +170,251 @@
       line-height: 1.35;
     }
 
+    .player-card {
+      background: #fff;
+      border: 2px solid #f5cbd9;
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .play-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      margin: 14px auto;
+      display: grid;
+      place-items: center;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: #ffe2ec;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--rose);
+      transition: width 0.25s linear;
+    }
+
     .paper {
       margin-top: 18px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       border-radius: 18px;
       background: repeating-linear-gradient(
         to bottom,
-        #fff 0px
+        #fff 0px,
+        #fff 31px,
+        #f7d9e3 32px
+      );
+      border: 1.5px solid #f2c6d5;
+      line-height: 32px;
+      font-size: 0.94rem;
+      color: #5b3847;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+    .paper p {
+      margin-bottom: 14px;
+    }
+
+    .music-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- 1. Lock -->
+    <section id="screen-lock" class="screen active">
+      <h1 class="script-title" style="font-size:2.1rem; margin-top:24px;">enter a secret date</h1>
+      <p class="subtitle">a date only we know ♡</p>
+
+      <div class="pin-row">
+        <input class="pin-box" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" maxlength="1" inputmode="numeric" />
+      </div>
+
+      <button class="btn btn-primary" onclick="checkPin()">UNLOCK ♡</button>
+
+      <div id="error-box" class="error-box">
+        <div style="font-size:2.2rem;">😿</div>
+        <p class="script-title" style="font-size:1.3rem;">!no babee</p>
+      </div>
+    </section>
+
+    <!-- 2. Welcome -->
+    <section id="screen-welcome" class="screen">
+      <div class="dashed-card">
+        <div style="font-size:3.2rem; margin-bottom:10px;">🐱🎀</div>
+        <h2 class="script-title" style="font-size:1.85rem;">for u my lovely angel🤍</h2>
+        <p class="subtitle" style="margin:12px 0 22px;">would you like to open your gift?</p>
+        <button class="btn btn-primary" onclick="go('screen-hub')">YES PLEASE</button>
+        <button class="btn btn-soft" onclick="alert('Okay, waiting whenever you are ♡')">NO THANKS</button>
+      </div>
+    </section>
+
+    <!-- 3. Hub -->
+    <section id="screen-hub" class="screen">
+      <h2 class="script-title" style="font-size:2.1rem;">pick a gift</h2>
+      <p class="subtitle">choose one to open ↓</p>
+
+      <div class="grid-gifts">
+        <div class="gift-card" onclick="go('screen-flowers')">
+          <span class="emoji">🌷</span>
+          <div class="label">Virtual Flowers</div>
+        </div>
+        <div class="gift-card" onclick="go('screen-song')">
+          <span class="emoji">🎧</span>
+          <div class="label">I will always love you</div>
+        </div>
+        <div class="gift-card wide" onclick="go('screen-letter')">
+          <span class="emoji">💌</span>
+          <div class="label">Love Letter</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Virtual Flowers -->
+    <section id="screen-flowers" class="screen">
+      <h2 class="script-title" style="font-size:1.9rem;">For you</h2>
+      <div class="dashed-card">
+        <div style="font-size:3rem;">🌷</div>
+        <p class="script-title" style="font-size:1.2rem; margin-top:6px;">TULIP</p>
+        <p class="subtitle">just like you — rare &amp; beautiful</p>
+      </div>
+      <div class="flower-notes">
+        <div class="note-pill">“I love you and every little thing about you”</div>
+        <div class="note-pill">“The heart and warmth of my home”</div>
+        <div class="note-pill">“Everything sweet reminds me of you”</div>
+        <div class="note-pill">“My whole world and everything in it”</div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:22px;" onclick="go('screen-hub')">RETURN</button>
+    </section>
+
+    <!-- 5. Song -->
+    <section id="screen-song" class="screen">
+      <h2 class="script-title" style="font-size:1.9rem;">our song</h2>
+      <div class="player-card">
+        <div style="font-size:3.2rem;">🎀</div>
+        <button id="play-btn" class="play-btn" onclick="toggleAudio()">▶</button>
+        <div style="font-weight:700;">I will always love you</div>
+        <div class="subtitle">for you 🎵</div>
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:22px;" onclick="go('screen-hub')">RETURN</button>
+    </section>
+
+    <!-- 6. Love Letter -->
+    <section id="screen-letter" class="screen">
+      <h2 class="script-title" style="font-size:1.9rem;">Love Letter</h2>
+      <div class="paper">
+        <p>My pretty girl, my love, my favorite soul. 💗</p>
+        <p>I don’t even know where to start because I don’t think words will ever be enough to explain how much you mean to me. I know we don’t talk that much, and we’re not always texting or talking every single day, but I hope you never mistake that for me not caring about you. Because I genuinely do. You’re one of those people who have a special place in my heart without even having to do anything.</p>
+        <p>I may not say it all the time, and I may not show it as much as I should, but I appreciate you more than you could ever imagine. I hope you know that you never have to question your place in my heart. Even if we go days without talking, even if life gets busy, even if we’re both doing our own things, you’ll still be someone I genuinely adore.</p>
+        <p>I want nothing but beautiful things for you. I want you to be happy, to achieve everything you’ve ever dreamed of, to feel loved, appreciated, and understood. I hope life is always gentle with you because you deserve so much happiness. And whenever things get difficult, I hope you remember that you’re loved, that you’re important, and that someone out here is always rooting for you.</p>
+        <p>I hope we get to make so many beautiful memories together, laugh over the stupidest things, have random conversations, share our little thoughts, and just be ourselves without feeling the need to explain anything. I don’t want distance or silence to ever make you think that you’ve become less important to me.</p>
+        <p>Thank you for being you. Thank you for having the kind of personality I naturally feel drawn to. Thank you for being someone I can genuinely say I’m lucky to have in my life.</p>
+        <p>I love you so, so much, pretty girl. More than my little paragraphs could ever explain. And I hope you never forget how special you are to me. You’re not just some random girl I know, you’re someone I hold very close to my heart, and I hope you stay in my life for a very, very long time.</p>
+        <p>Forever wishing you all the love and happiness in this world. My girl, always.<br/>Meow love you shoshy🐾</p>
+      </div>
+      <button class="btn btn-primary" style="margin-top:22px;" onclick="go('screen-hub')">RETURN</button>
+    </section>
+  </main>
+
+  <button class="music-fab" onclick="toggleAudio()" title="Music">♪</button>
+  <!-- ضع رابط أغنية I will always love you (MP3) داخل src="" -->
+  <audio id="bg-audio" loop src=""></audio>
+
+  <script>
+    const SECRET_PIN = "2305";
+    const boxes = [...document.querySelectorAll(".pin-box")];
+
+    boxes.forEach((box, i) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "");
+        if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+      });
+    });
+
+    function checkPin() {
+      const entered = boxes.map(b => b.value).join("");
+      const err = document.getElementById("error-box");
+      if (entered === SECRET_PIN) {
+        err.classList.remove("show");
+        go("screen-welcome");
+      } else {
+        err.classList.add("show");
+      }
+    }
+
+    function go(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    const audio = document.getElementById("bg-audio");
+    const playBtn = document.getElementById("play-btn");
+    const progressBar = document.getElementById("progress-bar");
+    let fakeTimer = null;
+    let progress = 0;
+
+    function toggleAudio() {
+      if (audio.src) {
+        if (audio.paused) {
+          audio.play();
+          playBtn.textContent = "❚❚";
+        } else {
+          audio.pause();
+          playBtn.textContent = "▶";
+        }
+        return;
+      }
+
+      if (fakeTimer) {
+        clearInterval(fakeTimer);
+        fakeTimer = null;
+        playBtn.textContent = "▶";
+      } else {
+        playBtn.textContent = "❚❚";
+        fakeTimer = setInterval(() => {
+          progress = (progress + 2) % 100;
+          progressBar.style.width = progress + "%";
+        }, 400);
+      }
+    }
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+      }
+    });
+  </script>
+</body>
+</html>
